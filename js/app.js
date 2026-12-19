@@ -1,6 +1,6 @@
-import { PRODUCTS, SIGNS, MINERALS, JOURNAL } from "./data.js";
-import { readChart } from "./chart.js";
-import { mountHero, mountChart, mountProduct, disposeScene } from "./scene.js";
+import { PRODUCTS, SIGNS, MINERALS, JOURNAL } from "./data.js?v=3";
+import { readChart } from "./chart.js?v=3";
+import { mountHero, mountChart, mountProduct, disposeScene } from "./scene.js?v=3";
 
 const CART_KEY = "mital-cart";
 const state = {

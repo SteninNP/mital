@@ -1,4 +1,4 @@
-import { SIGNS, PRODUCTS, FOCUS_STONES } from "./data.js";
+import { SIGNS, PRODUCTS, FOCUS_STONES } from "./data.js?v=3";
 
 const SUN_RANGES = [
   { id: "capricorn", start: [12, 22], end: [1, 19] },
