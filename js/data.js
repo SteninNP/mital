@@ -43,8 +43,8 @@ export const PRODUCTS = [
     treatment: "Citrine heat-treated; others untreated",
     color: "#c4a574",
     accent: "#8a7048",
-    blurb: "The Mital signature: genuine beads engraved with moon, sun, and constellation marks, spaced in gold.",
-    details: "Eighteen engraved gemstone beads, gold-tone spacers, and a Mital charm. Citrine treatment is disclosed. Sized 17 cm with extender."
+    blurb: "The Mital Bhavsar signature: genuine beads engraved with moon, sun, and constellation marks, spaced in gold.",
+    details: "Eighteen engraved gemstone beads, gold-tone spacers, and a Mital Bhavsar charm. Citrine treatment is disclosed. Sized 17 cm with extender."
   },
   {
     id: "mital-clear-bracelet",

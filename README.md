@@ -1,4 +1,4 @@
-# Mital
+# Mital Bhavsar
 
 A 3D storefront for authentic crystals, bracelets, and birth-chart pairings.
 

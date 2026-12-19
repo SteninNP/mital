@@ -1,10 +1,10 @@
 :root {
-  --bg: #0e0c0b;
-  --bg-2: #161311;
-  --bg-3: #1e1a17;
+  --bg: #071a3d;
+  --bg-2: #0c2754;
+  --bg-3: #12356c;
   --ivory: #f3eee6;
-  --ivory-dim: #cfc6b8;
-  --muted: #9a9186;
+  --ivory-dim: #d5deee;
+  --muted: #9aadc8;
   --gold: #c4a574;
   --gold-2: #e0c79a;
   --line: rgba(196, 165, 116, 0.22);
@@ -27,7 +27,10 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 80% 0%, #123a78 0%, transparent 42%),
+    radial-gradient(circle at 10% 90%, #0a2a62 0%, transparent 38%),
+    var(--bg);
   color: var(--ivory);
   font-family: var(--sans);
   font-size: 16px;
@@ -108,7 +111,7 @@ select {
   top: 0;
   z-index: 40;
   backdrop-filter: blur(16px);
-  background: rgba(14, 12, 11, 0.78);
+  background: rgba(7, 26, 61, 0.82);
   border-bottom: 1px solid var(--line);
 }
 
@@ -125,7 +128,7 @@ select {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-width: 180px;
+  min-width: 220px;
 }
 
 .logo-mark {
@@ -282,7 +285,7 @@ select {
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(14, 12, 11, 0.94) 0%, rgba(14, 12, 11, 0.62) 38%, rgba(14, 12, 11, 0.08) 68%, transparent 100%),
+    linear-gradient(90deg, rgba(7, 26, 61, 0.94) 0%, rgba(7, 26, 61, 0.62) 38%, rgba(7, 26, 61, 0.08) 68%, transparent 100%),
     radial-gradient(circle at 78% 48%, rgba(196, 165, 116, 0.12), transparent 34%);
 }
 
@@ -359,7 +362,7 @@ select {
 
 .btn-ghost {
   border-color: var(--line);
-  background: rgba(14, 12, 11, 0.35);
+  background: rgba(7, 26, 61, 0.35);
 }
 
 .btn-ghost:hover {
@@ -496,7 +499,7 @@ select {
   place-items: center;
   background:
     radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.08), transparent 42%),
-    linear-gradient(180deg, #221e1a, #141210);
+    linear-gradient(180deg, #12356c, #0a2148);
   perspective: 700px;
 }
 
@@ -584,7 +587,7 @@ select {
   border: 1px solid var(--line);
   border-radius: 24px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 40%, #2a241c, #100e0c 70%);
+  background: radial-gradient(circle at 50% 40%, #163e78, #06142f 70%);
 }
 
 .quote-band {
@@ -892,7 +895,7 @@ select {
 
   .hero::after {
     background:
-      linear-gradient(180deg, rgba(14, 12, 11, 0.92) 0%, rgba(14, 12, 11, 0.55) 46%, rgba(14, 12, 11, 0.18) 100%),
+      linear-gradient(180deg, rgba(7, 26, 61, 0.92) 0%, rgba(7, 26, 61, 0.55) 46%, rgba(7, 26, 61, 0.18) 100%),
       radial-gradient(circle at 50% 82%, rgba(196, 165, 116, 0.14), transparent 36%);
   }
 }
