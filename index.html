@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mital — Authentic Crystals Matched to Your Birth Chart</title>
+  <meta name="description" content="Mital offers authentic crystals, bracelets, and natal-chart pairings. Fine stones chosen for origin, clarity, and traditional zodiac associations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon fill='%23c4a574' points='32,4 56,24 48,60 16,60 8,24'/%3E%3C/svg%3E" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div id="loader" class="loader" aria-live="polite">
+    <div class="loader-crystal" aria-hidden="true"></div>
+    <p>Preparing Mital</p>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="logo" href="#/" aria-label="Mital home">
+        <span class="logo-mark" aria-hidden="true"></span>
+        <span class="logo-text">
+          <strong>Mital</strong>
+          <em>Natal crystals</em>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#/">Home</a>
+        <a href="#/shop">Shop</a>
+        <a href="#/match">Birth chart</a>
+        <a href="#/authenticity">Authenticity</a>
+        <a href="#/journal">Journal</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-btn" id="search-toggle" type="button" aria-label="Search stones">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+        <button class="icon-btn cart-btn" id="cart-toggle" type="button" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h15l-1.4 9H8L6 7z"/><path d="M6 7L5 4H2"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+        <button class="icon-btn menu-btn" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="search-bar" id="search-bar" hidden>
+      <label class="sr-only" for="search-input">Search the collection</label>
+      <input id="search-input" type="search" placeholder="Search amethyst, bracelets, Leo…" autocomplete="off" />
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <a href="#/">Home</a>
+    <a href="#/shop">Shop</a>
+    <a href="#/match">Birth chart</a>
+    <a href="#/authenticity">Authenticity</a>
+    <a href="#/journal">Journal</a>
+  </div>
+
+  <main id="main">
+    <section class="view" id="view-home" data-view="home">
+      <section class="hero">
+        <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <p class="eyebrow">Engraved natal bracelet · Authentic stones</p>
+          <h1>A stone bracelet, engraved for the sky you were born under.</h1>
+          <p class="lede">Each bead is genuine gemstone, carved with moon, sun, and constellation marks, then finished with gold spacers. Mital pairs the strand with the traditional stones of your birth chart.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#/match">Match my chart</a>
+            <a class="btn btn-ghost" href="#/shop">Browse the collection</a>
+          </div>
+          <ul class="hero-trust">
+            <li>Origin-traced stones</li>
+            <li>Treatment disclosed</li>
+            <li>30-day returns</li>
+          </ul>
+        </div>
+        <p class="hero-hint">Move to turn the engraved bracelet · Scroll to enter</p>
+      </section>
+
+      <section class="section intro-strip">
+        <div class="intro-grid">
+          <article>
+            <h2>Genuine, not glass</h2>
+            <p>Every piece is natural stone. We list origin, hardness, and any treatment so you know exactly what you are wearing.</p>
+          </article>
+          <article>
+            <h2>Matched to your chart</h2>
+            <p>Enter your birth date, time, and city. We read sun, moon, and rising, then suggest stones traditionally kept with those signs.</p>
+          </article>
+          <article>
+            <h2>Made to be worn</h2>
+            <p>Bracelets, pendants, and palm stones finished for daily life — calm colors, comfortable weights, lasting clasps.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">The collection</p>
+          <h2>Pieces people return for</h2>
+          <a class="text-link" href="#/shop">View all</a>
+        </div>
+        <div class="product-grid" id="featured-grid"></div>
+      </section>
+
+      <section class="section chart-teaser">
+        <div class="chart-teaser-copy">
+          <p class="eyebrow">Natal reading</p>
+          <h2>A chart, then a stone.</h2>
+          <p>Your birth chart is a map of the sky at the moment you arrived. We use that map as a thoughtful starting point for color, mineral, and form — never as a promise of fate.</p>
+          <a class="btn btn-gold" href="#/match">Begin your reading</a>
+        </div>
+        <div class="chart-teaser-stage">
+          <canvas id="home-chart-canvas" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <p class="eyebrow">Twelve houses of the year</p>
+          <h2>Shop by sign</h2>
+        </div>
+        <div class="sign-grid" id="sign-grid"></div>
+      </section>
+
+      <section class="section quote-band">
+        <blockquote>
+          <p>“We keep the language of stones close to craft: origin, cut, weight, and the old associations people still find meaningful.”</p>
+          <footer>Mital · Studio notes</footer>
+        </blockquote>
+      </section>
+    </section>
+
+    <section class="view" id="view-shop" data-view="shop" hidden>
+      <div class="page-hero compact">
+        <p class="eyebrow">Collection</p>
+        <h1>Stones, bracelets, and natal sets</h1>
+        <p>Filter by form, sign, or mineral. Prices in USD. Each listing includes origin and treatment.</p>
+      </div>
+      <div class="shop-layout">
+        <aside class="filters" aria-label="Filters">
+          <h2>Filter</h2>
+          <fieldset>
+            <legend>Form</legend>
+            <label><input type="checkbox" name="form" value="bracelet" /> Bracelets</label>
+            <label><input type="checkbox" name="form" value="stone" /> Palm &amp; raw stones</label>
+            <label><input type="checkbox" name="form" value="pendant" /> Pendants</label>
+            <label><input type="checkbox" name="form" value="set" /> Natal sets</label>
+          </fieldset>
+          <fieldset>
+            <legend>Sign</legend>
+            <select id="filter-sign">
+              <option value="">All signs</option>
+            </select>
+          </fieldset>
+          <fieldset>
+            <legend>Sort</legend>
+            <select id="filter-sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name</option>
+            </select>
+          </fieldset>
+        </aside>
+        <div>
+          <p class="result-count" id="result-count"></p>
+          <div class="product-grid" id="shop-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-product" data-view="product" hidden>
+      <div class="product-page" id="product-page"></div>
+    </section>
+
+    <section class="view" id="view-match" data-view="match" hidden>
+      <div class="page-hero compact">
+        <p class="eyebrow">Birth chart</p>
+        <h1>Find stones that sit well with your chart</h1>
+        <p>Share your birth details. We calculate sun, moon, and rising, then recommend authentic pieces from Mital. This is a traditional pairing guide, not a prediction.</p>
+      </div>
+      <div class="match-layout">
+        <form class="match-form" id="match-form">
+          <label>
+            Full name <span class="optional">(optional)</span>
+            <input type="text" name="name" autocomplete="name" placeholder="How should we address you" />
+          </label>
+          <label>
+            Birth date
+            <input type="date" name="date" required />
+          </label>
+          <label>
+            Birth time <span class="optional">(improves rising sign)</span>
+            <input type="time" name="time" />
+          </label>
+          <label>
+            Birth city
+            <input type="text" name="city" placeholder="e.g. Jaipur, Lisbon, Toronto" />
+          </label>
+          <label>
+            Focus
+            <select name="focus">
+              <option value="balance">Everyday balance</option>
+              <option value="calm">Calm and rest</option>
+              <option value="clarity">Clarity and study</option>
+              <option value="courage">Courage and warmth</option>
+              <option value="heart">Heart and relationships</option>
+            </select>
+          </label>
+          <button class="btn btn-gold" type="submit">Read my chart</button>
+          <p class="fine-print">Moon and rising are approximate without a full ephemeris. For a professional natal chart, consult an astrologer.</p>
+        </form>
+        <div class="match-stage">
+          <canvas id="match-canvas" aria-hidden="true"></canvas>
+          <div class="match-result" id="match-result">
+            <p class="muted">Your chart will appear here, with stones selected from the current collection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-authenticity" data-view="authenticity" hidden>
+      <div class="page-hero compact">
+        <p class="eyebrow">Our standard</p>
+        <h1>Authenticity you can hold</h1>
+        <p>We sell natural crystals and finished jewelry. Each listing states what the stone is, where it was sourced, and whether it has been treated.</p>
+      </div>
+      <div class="prose-grid">
+        <article>
+          <h2>Natural stone</h2>
+          <p>We do not sell glass, resin, or dyed howlite as turquoise. If a strand is stabilized or heat-treated — common for turquoise and citrine — the listing says so.</p>
+        </article>
+        <article>
+          <h2>Origin and handling</h2>
+          <p>Lots are recorded by country or region when known: Brazilian amethyst, Zambian emerald, Himalayan quartz. Beads are inspected for dye, cracks, and plating.</p>
+        </article>
+        <article>
+          <h2>What crystals are for</h2>
+          <p>People keep these stones for beauty, ritual, and personal meaning. They are jewelry and objects, not medicine. Pairings follow long-standing zodiac tradition.</p>
+        </article>
+        <article>
+          <h2>Care</h2>
+          <p>Wipe with a soft cloth. Keep softer stones such as opal and moonstone away from harsh chemicals. Store bracelets separately so harder gems do not scratch them.</p>
+        </article>
+      </div>
+      <div class="spec-table-wrap">
+        <h2>Mineral notes</h2>
+        <table class="spec-table">
+          <thead>
+            <tr><th>Stone</th><th>Family</th><th>Mohs</th><th>Common treatment</th></tr>
+          </thead>
+          <tbody id="mineral-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-journal" data-view="journal" hidden>
+      <div class="page-hero compact">
+        <p class="eyebrow">Journal</p>
+        <h1>Notes on stones and charts</h1>
+      </div>
+      <div class="journal-grid" id="journal-grid"></div>
+    </section>
+
+    <section class="view" id="view-checkout" data-view="checkout" hidden>
+      <div class="page-hero compact">
+        <p class="eyebrow">Checkout</p>
+        <h1>Complete your order</h1>
+        <p>This studio checkout is a demonstration. No payment is taken.</p>
+      </div>
+      <div class="checkout-layout">
+        <form class="match-form" id="checkout-form">
+          <label>Name <input type="text" name="name" required autocomplete="name" /></label>
+          <label>Email <input type="email" name="email" required autocomplete="email" /></label>
+          <label>Address <input type="text" name="address" required autocomplete="street-address" /></label>
+          <label>City <input type="text" name="city" required autocomplete="address-level2" /></label>
+          <label>Country <input type="text" name="country" required autocomplete="country-name" /></label>
+          <button class="btn btn-gold" type="submit">Place order</button>
+        </form>
+        <aside class="checkout-summary" id="checkout-summary"></aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <p class="logo-text"><strong>Mital</strong></p>
+        <p>Authentic crystals and natal jewelry. Made for daily wear, chosen with care.</p>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <a href="#/shop">Shop</a>
+        <a href="#/match">Birth chart</a>
+        <a href="#/authenticity">Authenticity</a>
+      </div>
+      <div>
+        <h2>Care</h2>
+        <p>Complimentary shipping over $120. 30-day returns on unworn pieces. Questions: hello@mital.example</p>
+      </div>
+    </div>
+    <p class="fine-print">Crystal pairings follow traditional associations and are offered as jewelry and personal objects. They are not medical, legal, or financial advice. © 2026 Mital.</p>
+  </footer>
+
+  <aside class="cart-drawer" id="cart-drawer" hidden aria-labelledby="cart-title">
+    <div class="cart-panel">
+      <div class="cart-head">
+        <h2 id="cart-title">Your bag</h2>
+        <button class="icon-btn" id="cart-close" type="button" aria-label="Close cart">✕</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-foot">
+        <p class="cart-total"><span>Subtotal</span> <strong id="cart-subtotal">$0</strong></p>
+        <a class="btn btn-gold" href="#/checkout" id="checkout-link">Checkout</a>
+      </div>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay" hidden></div>
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
