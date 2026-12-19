@@ -1,6 +1,6 @@
-import { PRODUCTS, SIGNS, MINERALS, JOURNAL } from "./data.js?v=3";
-import { readChart } from "./chart.js?v=3";
-import { mountHero, mountChart, mountProduct, disposeScene } from "./scene.js?v=3";
+import { PRODUCTS, SIGNS, MINERALS, JOURNAL } from "./data.js?v=6";
+import { readChart } from "./chart.js?v=6";
+import { mountHero, mountChart, mountProduct, disposeScene } from "./scene.js?v=6";
 
 const CART_KEY = "mital-cart";
 const state = {
@@ -49,8 +49,17 @@ function saveCart() {
   renderCart();
 }
 
-function money(value) {
-  return `$${value.toFixed(0)}`;
+function currencyOf(product) {
+  return product?.currency || "USD";
+}
+
+function money(value, currency = "USD") {
+  if (currency === "INR") return `₹${Number(value).toLocaleString("en-IN")}`;
+  return `$${Number(value).toFixed(0)}`;
+}
+
+function productMoney(product, value = product.price) {
+  return money(value, currencyOf(product));
 }
 
 function productById(id) {
@@ -58,6 +67,9 @@ function productById(id) {
 }
 
 function thumb(product) {
+  if (product.image) {
+    return `<div class="photo-thumb"><img src="${product.image}" alt="${product.name}" loading="lazy" /></div>`;
+  }
   if (product.form === "bracelet") {
     return `<div class="crystal-thumb"><div class="bracelet-shape" style="color:${product.color}"></div></div>`;
   }
@@ -69,13 +81,13 @@ function card(product) {
     <article class="product-card">
       <a href="#/product/${product.id}">${thumb(product)}</a>
       <div class="body">
-        <p class="eyebrow">${product.form}</p>
+        <p class="eyebrow">${product.form}${product.collection === "product01" ? " · studio stock" : ""}</p>
         <h3><a href="#/product/${product.id}">${product.name}</a></h3>
         <p>${product.blurb}</p>
-        <p class="price">${money(product.price)}</p>
+        <p class="price">${productMoney(product)}</p>
         <div class="card-actions">
-          <button class="btn btn-gold" data-add="${product.id}" type="button">Add to bag</button>
-          <a class="btn btn-ghost" href="#/product/${product.id}">Details</a>
+          <button class="btn btn-gold" data-add="${product.id}" type="button">Add to cart</button>
+          <button class="btn btn-ghost" data-buy="${product.id}" type="button">Buy now</button>
         </div>
       </div>
     </article>
@@ -109,7 +121,8 @@ function filteredProducts() {
 }
 
 function renderFeatured() {
-  els.featured.innerHTML = PRODUCTS.filter((product) => product.featured).slice(0, 4).map(card).join("");
+  const studio = PRODUCTS.filter((product) => product.collection === "product01" && product.featured);
+  els.featured.innerHTML = (studio.length ? studio : PRODUCTS.filter((product) => product.featured)).slice(0, 8).map(card).join("");
 }
 
 function renderShop() {
@@ -151,12 +164,28 @@ function renderProduct(id) {
     return;
   }
 
+  const images = product.images?.length ? product.images : (product.image ? [product.image] : []);
+  const visual = images.length
+    ? `
+      <div class="product-gallery">
+        <div class="product-photo">
+          <img id="product-main-image" src="${images[0]}" alt="${product.name}" />
+        </div>
+        ${images.length > 1 ? `<div class="gallery-thumbs">${images.map((src, index) => `
+          <button type="button" class="gallery-thumb${index === 0 ? " is-active" : ""}" data-gallery="${src}" aria-label="View photo ${index + 1}">
+            <img src="${src}" alt="" />
+          </button>
+        `).join("")}</div>` : ""}
+      </div>
+    `
+    : `<div class="product-stage"><canvas id="product-canvas"></canvas></div>`;
+
   els.productPage.innerHTML = `
-    <div class="product-stage"><canvas id="product-canvas"></canvas></div>
+    ${visual}
     <div class="product-copy">
       <p class="eyebrow">${product.form}</p>
       <h1>${product.name}</h1>
-      <p class="price">${money(product.price)}</p>
+      <p class="price">${productMoney(product)}</p>
       <p>${product.details}</p>
       <ul class="meta-list">
         <li>Stones: ${product.stones.join(", ")}</li>
@@ -164,38 +193,64 @@ function renderProduct(id) {
         <li>Treatment: ${product.treatment}</li>
         <li>Traditional signs: ${product.signs.map((sign) => sign[0].toUpperCase() + sign.slice(1)).join(", ")}</li>
       </ul>
-      <div class="hero-actions">
-        <button class="btn btn-gold" data-add="${product.id}" type="button">Add to bag</button>
-        <a class="btn btn-ghost" href="#/shop">Back to shop</a>
+      <div class="buy-row">
+        <label class="qty-field">Qty
+          <input id="product-qty" type="number" min="1" max="20" value="1" />
+        </label>
+        <button class="btn btn-gold" data-add="${product.id}" data-qty-from="product-qty" type="button">Add to cart</button>
+        <button class="btn btn-ghost" data-buy="${product.id}" data-qty-from="product-qty" type="button">Buy now</button>
       </div>
+      <p class="fine-print">Add to cart to keep shopping, or Buy now to go straight to checkout. Orders: 8655707193</p>
+      <a class="text-link" href="#/shop">Back to shop</a>
     </div>
   `;
 
-  const canvas = document.getElementById("product-canvas");
-  state.productCleanup = mountProduct(canvas, product.color);
+  if (!images.length) {
+    const canvas = document.getElementById("product-canvas");
+    state.productCleanup = mountProduct(canvas, product.color);
+  }
 }
 
 function cartTotals() {
-  return state.cart.reduce((sum, item) => {
+  return state.cart.reduce((totals, item) => {
     const product = productById(item.id);
-    return sum + (product ? product.price * item.qty : 0);
-  }, 0);
+    if (!product) return totals;
+    const currency = currencyOf(product);
+    totals[currency] = (totals[currency] || 0) + product.price * item.qty;
+    return totals;
+  }, {});
+}
+
+function formatTotals(totals = cartTotals()) {
+  const parts = [];
+  if (totals.INR) parts.push(money(totals.INR, "INR"));
+  if (totals.USD) parts.push(money(totals.USD, "USD"));
+  return parts.join(" + ") || "₹0";
+}
+
+function readQty(sourceId) {
+  if (!sourceId) return 1;
+  const input = document.getElementById(sourceId);
+  const qty = Math.max(1, Math.min(20, Number(input?.value) || 1));
+  if (input) input.value = String(qty);
+  return qty;
 }
 
 function renderCart() {
   const count = state.cart.reduce((sum, item) => sum + item.qty, 0);
   els.cartCount.textContent = String(count);
   if (!state.cart.length) {
-    els.cartItems.innerHTML = `<p class="empty">Your bag is empty.</p>`;
+    els.cartItems.innerHTML = `<p class="empty">Your cart is empty. <a href="#/shop">Browse products</a>.</p>`;
   } else {
     els.cartItems.innerHTML = state.cart.map((item) => {
       const product = productById(item.id);
       if (!product) return "";
       return `
         <div class="cart-item">
+          <a class="cart-thumb" href="#/product/${product.id}">${product.image ? `<img src="${product.image}" alt="" />` : thumb(product)}</a>
           <div>
             <strong>${product.name}</strong>
-            <p class="price">${money(product.price)}</p>
+            <p class="price">${productMoney(product)} · ${productMoney(product, product.price * item.qty)}</p>
             <div class="qty">
               <button type="button" data-qty="${product.id}" data-delta="-1">−</button>
               <span>${item.qty}</span>
@@ -207,31 +262,38 @@ function renderCart() {
       `;
     }).join("");
   }
-  els.cartSubtotal.textContent = money(cartTotals());
+  els.cartSubtotal.textContent = formatTotals();
   renderCheckout();
 }
 
 function renderCheckout() {
   if (!state.cart.length) {
-    els.checkoutSummary.innerHTML = `<p class="empty">Add a piece before checkout.</p>`;
+    els.checkoutSummary.innerHTML = `<p class="empty">Add a product before checkout.</p>`;
     return;
   }
   els.checkoutSummary.innerHTML = `
     <h2>Order summary</h2>
     ${state.cart.map((item) => {
       const product = productById(item.id);
-      return `<p>${product.name} × ${item.qty} <span class="price">${money(product.price * item.qty)}</span></p>`;
+      return `
+        <div class="checkout-line">
+          ${product.image ? `<img src="${product.image}" alt="" />` : ""}
+          <p>${product.name} × ${item.qty} <span class="price">${productMoney(product, product.price * item.qty)}</span></p>
+        </div>
+      `;
     }).join("")}
-    <p class="cart-total"><span>Total</span> <strong>${money(cartTotals())}</strong></p>
+    <p class="cart-total"><span>Total</span> <strong>${formatTotals()}</strong></p>
+    <p class="fine-print">Call or WhatsApp 8655707193 to confirm studio-stock orders.</p>
   `;
 }
 
-function addToCart(id) {
+function addToCart(id, qty = 1, options = {}) {
   const existing = state.cart.find((item) => item.id === id);
-  if (existing) existing.qty += 1;
-  else state.cart.push({ id, qty: 1 });
+  if (existing) existing.qty += qty;
+  else state.cart.push({ id, qty });
   saveCart();
-  showToast("Added to your bag");
+  if (!options.silent) showToast("Added to your cart");
+  if (options.openCart !== false && !options.silent) openCart(true);
 }
 
 function changeQty(id, delta) {
@@ -309,6 +371,7 @@ function route() {
 
   els.mobileNav.classList.remove("is-open");
   els.mobileNav.hidden = true;
+  if (page !== "shop") openCart(false);
   window.scrollTo(0, 0);
 }
 
@@ -319,7 +382,21 @@ function fillSignFilter() {
 function bind() {
   document.body.addEventListener("click", (event) => {
     const add = event.target.closest("[data-add]");
-    if (add) addToCart(add.dataset.add);
+    if (add) addToCart(add.dataset.add, readQty(add.dataset.qtyFrom));
+    const buy = event.target.closest("[data-buy]");
+    if (buy) {
+      addToCart(buy.dataset.buy, readQty(buy.dataset.qtyFrom), { silent: true, openCart: false });
+      openCart(false);
+      location.hash = "#/checkout";
+    }
+    const gallery = event.target.closest("[data-gallery]");
+    if (gallery) {
+      const main = document.getElementById("product-main-image");
+      if (main) main.src = gallery.dataset.gallery;
+      document.querySelectorAll(".gallery-thumb").forEach((button) => {
+        button.classList.toggle("is-active", button === gallery);
+      });
+    }
     const qty = event.target.closest("[data-qty]");
     if (qty) changeQty(qty.dataset.qty, Number(qty.dataset.delta));
     const remove = event.target.closest("[data-remove]");
@@ -381,7 +458,7 @@ function bind() {
   document.getElementById("checkout-form").addEventListener("submit", (event) => {
     event.preventDefault();
     if (!state.cart.length) {
-      showToast("Your bag is empty");
+      showToast("Your cart is empty");
       return;
     }
     state.cart = [];

@@ -493,7 +493,8 @@ select {
   border-color: var(--gold);
 }
 
-.crystal-thumb {
+.crystal-thumb,
+.photo-thumb {
   height: 210px;
   display: grid;
   place-items: center;
@@ -501,6 +502,22 @@ select {
     radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.08), transparent 42%),
     linear-gradient(180deg, #12356c, #0a2148);
   perspective: 700px;
+}
+
+.photo-thumb {
+  overflow: hidden;
+  padding: 0;
+}
+
+.photo-thumb img,
+.product-photo img,
+.cart-thumb img,
+.checkout-line img,
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .crystal-shape {
@@ -721,6 +738,63 @@ select {
   border-bottom: 1px solid var(--line);
 }
 
+.product-gallery {
+  display: grid;
+  gap: 12px;
+}
+
+.product-photo {
+  min-height: 420px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  overflow: hidden;
+  background: #06142f;
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gallery-thumb {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: transparent;
+  cursor: pointer;
+}
+
+.gallery-thumb.is-active {
+  border-color: var(--gold);
+}
+
+.buy-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin: 18px 0 10px;
+}
+
+.qty-field {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.qty-field input {
+  width: 72px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-3);
+  color: inherit;
+}
+
 .product-copy h1 {
   font-family: var(--serif);
   font-size: clamp(36px, 5vw, 58px);
@@ -770,11 +844,15 @@ select {
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: 50;
 }
 
 .overlay {
+  z-index: 50;
   background: rgba(0, 0, 0, 0.5);
+}
+
+.cart-drawer {
+  z-index: 60;
 }
 
 .cart-panel {
@@ -804,10 +882,37 @@ select {
 
 .cart-item {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
+  grid-template-columns: 72px 1fr auto;
+  gap: 12px;
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.cart-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #06142f;
+}
+
+.checkout-line {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 12px;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.checkout-line:not(:has(img)) {
+  grid-template-columns: 1fr;
+}
+
+.checkout-line img {
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
 }
 
 .qty {

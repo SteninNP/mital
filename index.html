@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/main.css?v=3" />
+  <link rel="stylesheet" href="css/main.css?v=6" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon fill='%23c4a574' points='32,4 56,24 48,60 16,60 8,24'/%3E%3C/svg%3E" />
   <script type="importmap">
   {
@@ -109,8 +109,8 @@
 
       <section class="section">
         <div class="section-head">
-          <p class="eyebrow">The collection</p>
-          <h2>Pieces people return for</h2>
+          <p class="eyebrow">Studio stock · Product 01</p>
+          <h2>Ready to add to cart</h2>
           <a class="text-link" href="#/shop">View all</a>
         </div>
         <div class="product-grid" id="featured-grid"></div>
@@ -147,8 +147,8 @@
     <section class="view" id="view-shop" data-view="shop" hidden>
       <div class="page-hero compact">
         <p class="eyebrow">Collection</p>
-        <h1>Stones, bracelets, and natal sets</h1>
-        <p>Filter by form, sign, or mineral. Prices in USD. Each listing includes origin and treatment.</p>
+        <h1>Studio stock and natal jewelry</h1>
+        <p>Add pieces to your cart, change quantity, and checkout in a few taps. Studio stock is priced in rupees. The natal collection is priced in USD.</p>
       </div>
       <div class="shop-layout">
         <aside class="filters" aria-label="Filters">
@@ -158,7 +158,10 @@
             <label><input type="checkbox" name="form" value="bracelet" /> Bracelets</label>
             <label><input type="checkbox" name="form" value="stone" /> Palm &amp; raw stones</label>
             <label><input type="checkbox" name="form" value="pendant" /> Pendants</label>
-            <label><input type="checkbox" name="form" value="set" /> Natal sets</label>
+            <label><input type="checkbox" name="form" value="set" /> Sets</label>
+            <label><input type="checkbox" name="form" value="decor" /> Home decor</label>
+            <label><input type="checkbox" name="form" value="mala" /> Malas</label>
+            <label><input type="checkbox" name="form" value="tool" /> Face rollers</label>
           </fieldset>
           <fieldset>
             <legend>Sign</legend>
@@ -285,6 +288,7 @@
       <div class="checkout-layout">
         <form class="match-form" id="checkout-form">
           <label>Name <input type="text" name="name" required autocomplete="name" /></label>
+          <label>Phone <input type="tel" name="phone" required autocomplete="tel" placeholder="8655707193" /></label>
           <label>Email <input type="email" name="email" required autocomplete="email" /></label>
           <label>Address <input type="text" name="address" required autocomplete="street-address" /></label>
           <label>City <input type="text" name="city" required autocomplete="address-level2" /></label>
@@ -310,7 +314,7 @@
       </div>
       <div>
         <h2>Care</h2>
-        <p>Complimentary shipping over $120. 30-day returns on unworn pieces. Questions: hello@mital.example</p>
+        <p>Easy cart checkout. Questions and orders: 8655707193</p>
       </div>
     </div>
     <p class="fine-print">Crystal pairings follow traditional associations and are offered as jewelry and personal objects. They are not medical, legal, or financial advice. © 2026 Mital Bhavsar.</p>
@@ -319,12 +323,12 @@
   <aside class="cart-drawer" id="cart-drawer" hidden aria-labelledby="cart-title">
     <div class="cart-panel">
       <div class="cart-head">
-        <h2 id="cart-title">Your bag</h2>
+        <h2 id="cart-title">Your cart</h2>
         <button class="icon-btn" id="cart-close" type="button" aria-label="Close cart">✕</button>
       </div>
       <div id="cart-items" class="cart-items"></div>
       <div class="cart-foot">
-        <p class="cart-total"><span>Subtotal</span> <strong id="cart-subtotal">$0</strong></p>
+        <p class="cart-total"><span>Subtotal</span> <strong id="cart-subtotal">₹0</strong></p>
         <a class="btn btn-gold" href="#/checkout" id="checkout-link">Checkout</a>
       </div>
     </div>
@@ -332,6 +336,6 @@
   <div class="overlay" id="overlay" hidden></div>
   <div class="toast" id="toast" hidden role="status"></div>
 
-  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/app.js?v=6"></script>
 </body>
 </html>
